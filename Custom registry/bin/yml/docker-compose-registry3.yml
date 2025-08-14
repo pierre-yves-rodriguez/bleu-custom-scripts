@@ -1,0 +1,61 @@
+
+services:
+
+  registry:
+    image: registry:3
+    container_name: docker-registry
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      #REGISTRY_STORAGE_FILESYSTEM_ROOTDIRECTORY: /var/lib/registry
+      REGISTRY_HTTP_ADDR: 0.0.0.0:5000
+      
+      #REGISTRY_AUTH: htpasswd
+      #REGISTRY_AUTH_HTPASSWD_REALM: Registry Realm
+      #REGISTRY_AUTH_HTPASSWD_PATH: /auth/htpasswd
+
+      REGISTRY_HTTP_TLS_CERTIFICATE: /certs/tls.crt
+      REGISTRY_HTTP_TLS_KEY: /certs/tls.key
+      
+      #REGISTRY_STORAGE_DELETE_ENABLED: "true"
+      
+      REGISTRY_LOG_LEVEL: info
+      
+    volumes:
+      - registry-data:/var/lib/registry
+      
+      # Fichier d'authentification (à créer)
+      #- ./auth:/auth:ro
+      
+      # Certificats SSL (pour HTTPS en production)
+      - registry-tls:/certs:ro
+      
+      # Configuration personnalisée (optionnel)
+      # - ./config.yml:/etc/docker/registry/config.yml:ro
+      
+    networks:
+      - registry-network
+
+volumes:
+  
+  registry-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: "/var/docker-volume/registry-3/"
+
+  registry-tls:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: "/var/docker-volume/registry-tls/"
+
+networks:
+  registry-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

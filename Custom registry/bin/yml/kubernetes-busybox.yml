@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: busybox-pod
+spec:
+  containers:
+  - name: busybox
+    image: 172.16.1.10:5000/busybox:latest
+    command: ["sleep", "3600"]
+  imagePullSecrets:
+  - name: regcred

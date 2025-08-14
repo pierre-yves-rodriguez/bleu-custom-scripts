@@ -1,0 +1,21 @@
+[ req ]
+default_bits = 2048
+prompt = no
+defaut_md = sha256
+distinguished_name = dn
+req_extensions = v3_req
+x509_extensions = v3_req
+
+[ dn ]
+C = FR
+ST = PARIS
+L = Issy
+O = Bleu
+OU = Archi
+CN = <VM IP>
+
+[ v3_req ]
+subjectAltName = @alt_names
+
+[ alt_names ]
+IP.1 = <VM IP>

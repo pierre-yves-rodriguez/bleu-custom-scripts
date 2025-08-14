@@ -1,0 +1,19 @@
+# HISTORIQUE DES COMMANDES
+# scp ubuntu-packages\*.deb piwai@90.72.136.162:\home\piwai\ubuntu-packages\
+# scp docker-images-tar\*.tar piwai@90.72.136.162:\home\piwai\docker-images-tar\
+# scp yml\*.yml piwai@90.72.136.162:\home\piwai\yml\
+
+# sudo dpkg -i ubuntu-packages/*.deb
+
+# sudo docker load -i docker-images-tar/registry_3.tar
+# sudo mkdir /var/docker-volume
+# sudo mkdir /var/docker-volume/registry-3
+# sudo docker compose -f yml/docker-compose-deploy-registry.yml up -d -y
+
+# sudo docker load -i docker-images-tar/busybox_latest.tar
+# sudo docker tag busybox:latest localhost:5000/busybox:latest
+# sudo docker push localhost:5000/busybox:latest
+
+# openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+# -keyout tls.key -out tls.crt \
+# -config registry.cnf -extension v3_req

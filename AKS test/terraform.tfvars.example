@@ -1,0 +1,11 @@
+subscription_id     = "97566ba9-e9f6-4a48-8b37-819bffd4b74e"
+location            = "bleufrancecentral"
+resource_group_name = "rg-aks-demo"
+cluster_name        = "aks-demo"
+dns_prefix          = "aks-demo"
+node_count          = 2 
+vm_size             = "Standard_E48ds_v5"
+environment         = "dev"
+admin_username      = "azureuser"
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
+

@@ -1,0 +1,17 @@
+az login --tenant 88f5c6b0-7fdc-4820-a3b1-3ae9c8b0e881
+
+az login --user Bleuuser1@bleumvp.onsovcloud.fr --password mnLK4mnA
+
+az cloud set --name Bleu
+
+az cloud register -n Bleu --cloud-config @"cloud.json"
+
+
+----
+
+az cloud set --name AzureCloud
+
+az login --tenant b32e9852-9e37-4553-9d5d-27f30837f7aa
+
+
+https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/tutorial-linux-managed-identities-vm-access?pivots=identity-linux-mi-vm-access-storage
