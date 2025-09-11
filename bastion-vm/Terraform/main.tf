@@ -136,7 +136,7 @@ resource "azurerm_linux_virtual_machine" "linux_vm" {
   resource_group_name             = azurerm_resource_group.rg.name
   size                            = var.vm_size
   admin_username                  = var.admin_username
-  disable_password_authentication = true
+  admin_password                  = var.admin_password
 
   network_interface_ids = [
     azurerm_network_interface.linux_nic.id,
