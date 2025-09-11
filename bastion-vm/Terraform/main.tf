@@ -93,7 +93,7 @@ resource "azurerm_windows_virtual_machine" "win_vm" {
   }
 
   provision_vm_agent             = true
-  automatic_updates_enabled      = true
+  #automatic_updates_enabled      = true
 
   tags = {
     Environment = var.environment
@@ -141,11 +141,6 @@ resource "azurerm_linux_virtual_machine" "linux_vm" {
   network_interface_ids = [
     azurerm_network_interface.linux_nic.id,
   ]
-
-  admin_ssh_key {
-    username   = var.admin_username
-    public_key = file(var.public_key_path)
-  }
 
   os_disk {
     caching              = "ReadWrite"
